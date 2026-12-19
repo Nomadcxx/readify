@@ -4,10 +4,15 @@
     <img src="https://img.shields.io/badge/Chromium-116%2B-14171C?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chromium 116+">
     <img src="https://img.shields.io/badge/Manifest-V3-14171C?style=for-the-badge" alt="Manifest V3">
     <img src="https://img.shields.io/badge/TypeScript-14171C?style=for-the-badge&logo=typescript" alt="TypeScript">
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-F34A10?style=for-the-badge" alt="GPL-3.0 or later"></a>
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-00876F?style=for-the-badge" alt="GPL-3.0 or later"></a>
   </p>
   <p>Listen to web pages and PDFs in Chromium. Start at any paragraph or select a few lines.<br>
-  Follow the text as you listen, change voices or switch tabs and keep playing.</p>
+  Follow the highlighted text, switch voices or keep listening in another tab.</p>
+  <p>
+    <a href="https://github.com/Nomadcxx/readify/releases/latest/download/Readify.zip"><strong>Download Readify.zip</strong></a>
+    · <a href="#installation">Installation</a>
+    · <a href="https://github.com/Nomadcxx/readify/releases">Releases</a>
+  </p>
 </div>
 
 <img src="assets/showcase.webp" width="100%" alt="Readify highlights each word in an article about barn owls as the floating player reads the paragraph">
@@ -30,16 +35,32 @@ These previews use a sample article and a simulated speech provider.
 
 ## Quick Links
 
-[Installation](#installation) · [Listening guide](docs/guide.md) · [Voice setup](docs/guide.md#voices) · [Privacy and costs](docs/guide.md#privacy-and-costs) · [Shortcuts](#keyboard-shortcuts)
+[Listening guide](docs/guide.md) · [Voice setup](docs/guide.md#voices) · [Privacy and costs](docs/guide.md#privacy-and-costs) · [Shortcuts](#keyboard-shortcuts)
 
 > [!NOTE]
 > You can use a browser voice without an API key. If you choose a cloud voice, your provider receives the text you play, including passages from local PDFs. Usage charges may apply.
 
 ## Installation
 
-### Build from source
+### A · Install the prebuilt extension (recommended)
 
-Use a current Chromium browser, Git, Node.js 24 and [pnpm 12](https://pnpm.io/installation).
+1. [Download **Readify.zip**](https://github.com/Nomadcxx/readify/releases/latest/download/Readify.zip) and extract it. Keep the `Readify` folder somewhere permanent. Your browser loads the extension from that folder.
+2. Open `chrome://extensions` in Chrome or Chromium, or `brave://extensions` in Brave. Turn on **Developer mode**.
+3. Click **Load unpacked** and select the `Readify` folder that contains `manifest.json`.
+
+**Missing manifest?** GitHub's **Code → Download ZIP** gives you the source files. Download **Readify.zip** from [Releases](https://github.com/Nomadcxx/readify/releases/latest) and select the folder with `manifest.json` at its top level.
+
+<details>
+<summary><strong>Update Readify</strong></summary>
+
+Download the latest **Readify.zip** and extract it to a temporary location. Replace the old extension folder with the new one at the same path. Click **Reload** on the Readify card in your browser's extensions page and refresh open articles. Keep the extension installed throughout to preserve your settings.
+
+</details>
+
+<details>
+<summary><strong>B · Build from source (optional)</strong></summary>
+
+For development, install Git, Node.js 24 and [pnpm 12](https://pnpm.io/installation).
 
 ```bash
 git clone https://github.com/Nomadcxx/readify.git
@@ -48,25 +69,15 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-1. Open `chrome://extensions` or `brave://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and select the `dist/` directory inside `readify/`.
-3. Open Readify from the toolbar and click the gear. Under **Default TTS Provider**, choose **Browser Web Speech (Free)** and click **Save Changes**. To use the default Speechify voice, enter your developer API key and click **Test Connection** instead.
-4. Open an article in a new tab. Select a paragraph and click **Listen**, or choose **Listen to Page** from the toolbar.
-
-<details>
-<summary><strong>Update an unpacked installation</strong></summary>
-
-Run these commands in the same checkout to keep the extension path and settings.
-
-```bash
-git pull --ff-only
-pnpm install --frozen-lockfile
-pnpm build
-```
-
-Click **Reload** on the Readify card in `chrome://extensions`, then refresh any open articles.
+Follow steps 2 and 3 above and select `dist/`. To update, run `git pull --ff-only` in the same checkout, repeat the two pnpm commands and click **Reload** on the Readify card.
 
 </details>
+
+### First listen
+
+Open Readify from the toolbar and click the gear. Under **Default TTS Provider**, choose **Browser Web Speech (Free)** and click **Save Changes**. For Speechify, ElevenLabs or an OpenAI-compatible server, follow the [voice setup guide](docs/guide.md#voices).
+
+Open an article in a new tab. Select a paragraph and click **Listen**, or choose **Listen to Page** from the toolbar.
 
 ## Reading controls
 

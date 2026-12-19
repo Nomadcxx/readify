@@ -1,6 +1,6 @@
 # Readify listening guide
 
-[Install the extension](../README.md#installation) · [Voices](#voices) · [PDFs](#pdfs) · [Privacy and costs](#privacy-and-costs)
+[Download Readify.zip](https://github.com/Nomadcxx/readify/releases/latest/download/Readify.zip) · [Installation](../README.md#installation) · [Voices](#voices) · [PDFs](#pdfs) · [Privacy and costs](#privacy-and-costs)
 
 ## Voices
 
